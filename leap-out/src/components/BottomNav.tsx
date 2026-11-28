@@ -34,14 +34,12 @@ const links = [
     ),
   },
   {
-    href: "/saved",
-    label: "Saved",
+    href: "/itinerary",
+    label: "Itinerary",
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <path
-          d="M12 20.5 5.2 14c-2-2-2-5.2.3-7.1 2-1.7 4.9-1.2 6.5.8 1.6-2 4.5-2.5 6.5-.8 2.3 1.9 2.3 5.1.3 7.1L12 20.5Z"
-          strokeLinejoin="round"
-        />
+        <rect x="4" y="5" width="16" height="15" rx="2" />
+        <path d="M8 3v4M16 3v4M4 10h16" strokeLinecap="round" />
       </svg>
     ),
   },

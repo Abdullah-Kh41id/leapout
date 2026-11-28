@@ -68,3 +68,15 @@ Open the **Log** tab to keep a private photo diary. Entries are stored in the br
 3. Confirm the streak becomes **1 day** and the photo appears in today’s grid
 4. Add a second leap the same day → streak stays **1**
 5. Refresh the page → entries and streak should still be there
+
+## Itinerary (plans)
+
+Open the **Itinerary** tab to plan when you will actually get outside. Plans are stored in the browser (`localStorage`).
+
+### Quick phone test
+
+1. Open the app → **Itinerary**
+2. Tap **+ Plan a Leap**, add a title + date (time/note optional), save
+3. Confirm it appears under **Upcoming**
+4. Tap **Mark done** → it moves to **Done**
+5. Refresh → plans persist
