@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Static export so Capacitor can load the app from `out/`
+  output: "export",
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -8,21 +11,6 @@ const nextConfig = {
       },
     ],
   },
-  headers: async () => [
-    {
-      source: "/sw.js",
-      headers: [
-        {
-          key: "Cache-Control",
-          value: "public, max-age=0, must-revalidate",
-        },
-        {
-          key: "Service-Worker-Allowed",
-          value: "/",
-        },
-      ],
-    },
-  ],
 };
 
 export default nextConfig;

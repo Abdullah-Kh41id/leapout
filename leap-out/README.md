@@ -9,6 +9,7 @@ A mobile-first discovery feed for local outdoor and adventure activities around 
 - Next.js 14 (App Router) + TypeScript
 - Tailwind CSS
 - PWA-ready (`manifest.json` + service worker)
+- Capacitor Android (`app.leapout` / **Leap Out**) — static export into `out/`
 
 ## Run locally
 
@@ -80,3 +81,70 @@ Open the **Itinerary** tab to plan when you will actually get outside. Plans are
 3. Confirm it appears under **Upcoming**
 4. Tap **Mark done** → it moves to **Done**
 5. Refresh → plans persist
+
+## Android APK (Capacitor)
+
+Prerequisites on your machine:
+
+- Node.js 18+
+- [Android Studio](https://developer.android.com/studio) (SDK + platform tools)
+- JDK 17+ (Android Studio usually installs one)
+
+Log + Itinerary use `localStorage`. Capacitor is configured with `androidScheme: "https"` so that data persists in the app WebView across launches (same origin each time).
+
+### 1. Build the Next.js app (static export)
+
+```bash
+cd leap-out
+npm install
+npm run build
+```
+
+This writes the site into `leap-out/out/`.
+
+### 2. Sync into the Android project
+
+```bash
+cd leap-out
+npx cap sync android
+```
+
+Or in one step:
+
+```bash
+cd leap-out
+npm run cap:sync
+```
+
+### 3a. Open in Android Studio
+
+```bash
+cd leap-out
+npx cap open android
+```
+
+Then in Android Studio: **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
+
+### 3b. Build a debug APK from the terminal
+
+```bash
+cd leap-out/android
+./gradlew assembleDebug
+```
+
+Debug APK path:
+
+```text
+leap-out/android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Copy that file to your phone and install it (enable “Install unknown apps” if prompted).
+
+### After any web UI change
+
+```bash
+cd leap-out
+npm run build
+npx cap sync android
+# then rebuild the APK (Android Studio or ./gradlew assembleDebug)
+```
